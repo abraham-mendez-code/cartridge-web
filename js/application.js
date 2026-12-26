@@ -30,10 +30,11 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
-
-    productService.search();
-    categoryService.getAllCategories(loadCategories);
+    // Load products and categories only after the page they go into is on screen
+    templateBuilder.build('home', {}, 'main', () => {
+        productService.search();
+        categoryService.getAllCategories(loadCategories);
+    });
 }
 
 function editProfile()
