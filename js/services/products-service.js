@@ -117,6 +117,22 @@ class ProductService {
             });
     }
 
+    showProduct(productId)
+    {
+        axios.get(`${config.baseUrl}/products/${productId}`)
+             .then(response => {
+                 const product = response.data;
+                 if(!this.hasPhoto(product.imageUrl)) product.imageUrl = "no-image.jpg";
+                 product.inStock = product.stock > 0;
+                 product.outOfStock = !product.inStock;
+
+                 templateBuilder.build('product-detail', product, 'main', this.enableButtons);
+             })
+            .catch(error => {
+                templateBuilder.append("error", { error: "Loading the product failed." }, "errors");
+            });
+    }
+
     enableButtons()
     {
         const buttons = [...document.querySelectorAll(".add-button")];

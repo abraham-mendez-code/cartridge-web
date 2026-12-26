@@ -147,12 +147,13 @@ main > .content-form .cart-item
     justify-content: center;
 }
 
-.product .photo > img
+.product .photo a,
+.product .photo img
 {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    cursor: pointer;
 }
 
 .product .name
@@ -185,6 +186,42 @@ main > .content-form .cart-item
 {
     font-weight: 900;
     font-size: 1.1rem;
+}
+
+.product .name a
+{
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-detail
+{
+    grid-column: 1 / -1;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.product-detail-body
+{
+    display: grid;
+    grid-template-columns: minmax(250px, 400px) 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.product-detail .photo img
+{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.product-detail .price
+{
+    font-size: 1.75rem;
+    font-weight: 900;
 }
 
 .no-results

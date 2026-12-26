@@ -1,0 +1,19 @@
+<div class="product-detail">
+    <a href="#" onclick="goHome();return false;">&larr; Back to products</a>
+    <div class="product-detail-body">
+        <div class="photo">
+            <img src="/images/products/{{imageUrl}}" alt="{{name}}">
+        </div>
+        <div class="info">
+            <h2>{{name}}</h2>
+            <p class="text-muted">{{subCategory}}</p>
+            <p class="price">${{price}}</p>
+            {{#inStock}}<p class="text-success">In stock</p>{{/inStock}}
+            {{#outOfStock}}<p class="text-danger">Out of stock</p>{{/outOfStock}}
+            <p>{{description}}</p>
+            <div class="add-button">
+                <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>

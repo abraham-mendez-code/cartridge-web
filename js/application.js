@@ -132,7 +132,24 @@ function closeError(control)
     },3000);
 }
 
+// The page to show comes from the address bar, so the browser back button works
+// #product/5 shows product 5, anything else shows the home page
+function route()
+{
+    const match = location.hash.match(/^#product\/(\d+)$/);
+    if(match) productService.showProduct(match[1]);
+    else loadHome();
+}
+
+function goHome()
+{
+    if(location.hash) location.hash = "";
+    else loadHome();
+}
+
+window.addEventListener('hashchange', route);
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    loadHome();
+    route();
 });

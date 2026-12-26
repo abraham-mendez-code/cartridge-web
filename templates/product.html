@@ -1,11 +1,9 @@
 {{#products}}
 <div class="product">
     <div class="photo">
-        <img src="/images/products/{{imageUrl}}" alt="{{name}}"
-             onclick="showImageDetailForm(`{{name}}`,'/images/products/{{imageUrl}}')"
-        >
+        <a href="#product/{{productId}}"><img src="/images/products/{{imageUrl}}" alt="{{name}}"></a>
     </div>
-    <h5 class="name">{{name}}</h5>
+    <h5 class="name"><a href="#product/{{productId}}">{{name}}</a></h5>
     <p class="description">{{description}}</p>
     <div class="buy">
         <span class="price">${{price}}</span>
