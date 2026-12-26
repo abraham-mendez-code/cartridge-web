@@ -1,3 +1,45 @@
+/* Colors used across the site */
+:root
+{
+    --brand-dark: #111827;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --page-bg: #f6f7f9;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+}
+
+body
+{
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+a
+{
+    color: var(--accent-dark);
+}
+
+.text-success
+{
+    color: var(--accent-dark) !important;
+}
+
+.btn-success
+{
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-success:hover,
+.btn-success:focus
+{
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
 header
 {
     display: flex;
@@ -7,9 +49,8 @@ header
     height: 10vh;
 
     padding: 5px 15px;
-    border-bottom: solid 1px #00ff41;
-    box-shadow: 5px 2px #00ff41;
-    background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+    border-bottom: solid 2px var(--accent);
+    background: var(--brand-dark);
 }
 
 header img
@@ -37,7 +78,7 @@ header a {
 }
 
 header a:hover {
-    color: #00ff41;
+    color: #4ade80;
 }
 
 header {
@@ -134,9 +175,16 @@ main > .content-form .cart-item
     display: flex;
     flex-direction: column;
     gap: 8px;
-    border: solid 1px #ccc;
+    background: var(--card-bg);
+    border: solid 1px var(--border);
     padding: 12px;
     border-radius: 8px;
+    transition: box-shadow .15s;
+}
+
+.product:hover
+{
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
 }
 
 .product .photo
@@ -167,7 +215,7 @@ main > .content-form .cart-item
 {
     margin: 0;
     font-size: .875rem;
-    color: #555;
+    color: var(--text-muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -197,6 +245,10 @@ main > .content-form .cart-item
 .product-detail
 {
     grid-column: 1 / -1;
+    align-self: start;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
     max-width: 1000px;
     width: 100%;
     margin: 0 auto;
