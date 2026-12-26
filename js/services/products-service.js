@@ -95,6 +95,7 @@ class ProductService {
              .then(response => {
                  let data = {};
                  data.products = response.data;
+                 data.noResults = data.products.length === 0;
 
                  data.products.forEach(product => {
                      if(!this.hasPhoto(product.imageUrl))
