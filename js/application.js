@@ -116,6 +116,15 @@ function setMaxPrice(control)
 
 }
 
+function clearFilters()
+{
+    productService.clearCategoryFilter();
+    productService.clearSubcategoryFilter();
+    productService.clearMinPriceFilter();
+    productService.clearMaxPriceFilter();
+    loadHome();
+}
+
 function closeError(control)
 {
     setTimeout(() => {
